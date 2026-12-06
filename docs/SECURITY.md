@@ -14,3 +14,10 @@
 Browser tokens are stored in localStorage for this prototype; production should use Secure HttpOnly SameSite cookies and CSRF defenses. No MFA, SSO, rate limiting, password reset, invitations, session/device management or independent security assessment is included. Organization registration uses compensating cleanup, not a MongoDB transaction. Audit events are append-oriented by application convention, not tamper-proof. Document records contain references only; no secure binary upload, encryption-at-rest integration, malware scanning, retention controls or access-controlled object store is implemented.
 
 Do not put real commercial invoices, customs declarations, controlled technical data, personal data or sensitive shipment information in this prototype. Use synthetic data only.
+
+## Milestone 3 operational controls
+- Analytics and timeline/readiness endpoints require an active authenticated tenant context and filter every collection by organization.
+- Shipment closeout, milestone changes and document review use explicit transition allow-lists and tenant-bound parent/child checks.
+- Document review is restricted to owner/admin/reviewer roles and records reviewer identity, timestamp and decision note.
+- Shipment closeout is blocked while recorded milestones are incomplete, recorded documents are not accepted or review cases remain unresolved.
+- Operational records and checks do not verify legal requirements, document authenticity, external object-store permissions or regulatory release.
