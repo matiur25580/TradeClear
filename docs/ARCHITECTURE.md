@@ -16,3 +16,10 @@ All list operations are tenant-filtered and paginated. Unique party reference, S
 
 ## Non-goals
 No tariff engine, HS classification engine, denied-party list matching, sanctions screening, export-control rules engine, customs submission, carrier integration or legal determination exists. User-supplied classification fields are references only and do not assert correctness.
+
+## Shipment operations intelligence — Milestone 3
+- The analytics endpoint aggregates tenant-scoped shipments, shipment milestones, document references and human review cases over a validated maximum 90-day window.
+- Shipment timeline and readiness views join records only after validating the shipment belongs to the authenticated organization.
+- Shipment, milestone and document review lifecycles use explicit forward-only transitions and audit events.
+- Operational closeout requires all recorded milestones completed, all recorded documents accepted and all review cases resolved as cleared or rejected.
+- The closeout gate is an internal process control, not customs release, legal clearance or a compliance determination.
