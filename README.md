@@ -1,30 +1,21 @@
 # TradeClear
 
-**International trade compliance operations workspace** for businesses coordinating cross-border shipments, product data, customs documentation, review workflows and traceable evidence.
+International trade compliance operations workspace for coordinating trade parties, product master data, cross-border shipments, document references and human-reviewed compliance workflows.
 
 ## Milestone 1 — Enterprise foundation
+React 19 + TypeScript + Vite, Express 5 + TypeScript, MongoDB/Mongoose, validated environment, Pino redaction, API security baseline, tests, Docker, CI and documentation.
 
-- React 19 + TypeScript + Vite frontend shell.
-- Node.js 22 + Express 5 + TypeScript API and Mongoose/MongoDB connection bootstrap.
-- Zod environment validation and Pino structured logging with sensitive-field redaction.
-- Helmet, explicit CORS, bounded JSON parser and stable error responses.
-- Liveness, readiness and platform metadata endpoints.
-- Vitest + Supertest API tests.
-- Dockerfile, MongoDB Compose stack and GitHub Actions CI.
-- Architecture, security and scope documentation.
+## Milestone 2 — Tenant trade operations
+- Organization registration/login, scrypt password hashing, 15-minute HMAC access tokens and hashed refresh sessions with single-use rotation/revocation.
+- Organization membership verified server-side; selected organization header is never trusted without an active membership check.
+- RBAC roles: owner, admin, trade_manager, operator, reviewer and viewer.
+- Tenant-scoped trade-party directory and product master records with classification reference metadata.
+- Tenant-scoped shipment register, milestones and document metadata references.
+- Human review cases for classification, export control, documentation and counterparty topics; reviewer decisions and source-reference fields.
+- Append-oriented organization audit events, pagination, validation and a React operator workspace.
 
 ## Local development
+Copy .env.example to .env, set a unique ACCESS_TOKEN_SECRET (32+ characters), run npm install, start MongoDB, then npm run dev and npm run dev:web. API: http://localhost:4000; web: http://localhost:5173.
 
-1. Copy `.env.example` to `.env` and configure values.
-2. Run `npm install` (Node.js 22+ and npm 10+).
-3. Start MongoDB locally.
-4. Run `npm run dev` for the API and `npm run dev:web` for the frontend.
-5. API liveness: `GET http://localhost:4000/health/live`; frontend: `http://localhost:5173`.
-
-Alternatively, run `docker compose up --build` for MongoDB and API.
-
-## Scope boundaries
-
-This milestone is a foundation preview, not a functioning customs or trade-compliance decision system. Authentication, tenant membership, trade-party records, product classification, tariff calculations, denied-party screening, export-control checks, customs submissions, shipment execution, secure document storage and audit workflows are not implemented. No legal determinations, duty calculations, sanctions screening, regulatory certification or external integrations are claimed. Use synthetic information only.
-
-See [Architecture](docs/ARCHITECTURE.md) and [Security](docs/SECURITY.md).
+## Security and legal scope boundaries
+Prototype tokens are returned to the browser and stored in localStorage; production should use Secure HttpOnly SameSite cookies and CSRF protection. No MFA, SSO, rate limiting, password recovery or invitation workflow is included. Organization provisioning uses compensating cleanup, not a database transaction. Audit events are append-oriented by application convention, not tamper-proof. Document records contain metadata/storage references only; no binary upload, malware scanning, encryption key management or secure document store is implemented. Classification references are user-supplied records, not tariff determinations. Review cases are workflow records, not sanctions screening, export-control determinations, customs declarations, legal advice or regulatory sign-off. Use synthetic data only; never enter controlled technical data, real commercial invoices or sensitive shipment records.

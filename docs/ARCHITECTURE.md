@@ -1,12 +1,18 @@
-# TradeClear architecture — Milestone 1
+# TradeClear architecture — Milestone 2
 
-## Structure
-- `apps/web`: React + TypeScript + Vite operator-facing foundation shell.
-- `apps/api`: Express 5 + TypeScript HTTP API, Mongoose connection bootstrap and platform health endpoints.
-- MongoDB: document persistence boundary; no trade-domain collections are introduced in this milestone.
+## Tenant identity
+Users authenticate with scrypt password hashes and per-password salts. A short-lived HMAC-SHA256 access token identifies the user. Opaque refresh tokens are stored only as SHA-256 hashes, expire through MongoDB TTL and rotate via a single conditional update. Organization context is selected in a request header but every request rechecks an active membership before deriving the tenant scope.
 
-## Runtime flow
-Browser -> explicit-origin CORS + Helmet -> bounded Express JSON parser -> versioned API routes -> future domain services -> MongoDB. Startup validates environment configuration before binding the HTTP listener and establishes the database connection first.
+## Domain modules
+- Trade parties: exporter, importer, broker, carrier, supplier and consignee records.
+- Product master: SKU, country of origin and user-supplied classification references/source metadata.
+- Shipments: import/export direction, country pair, tenant-scoped parties and lifecycle status.
+- Milestones: shipment-specific planned/actual progress metadata.
+- Document references: document type, filename, storage reference, checksum and review status; no binary content is stored.
+- Review cases: human workflow for classification, export-control, documentation and counterparty questions.
+- Audit events: organization-scoped application event records.
 
-## Planned domain boundaries
-Future milestones may introduce organizations and memberships, trade parties, product master/classification references, shipments, customs-document metadata, review cases, decisions and audit events. Product classification, restricted-party screening, origin, tariff and export-control outcomes must preserve jurisdiction, source, version, effective date and reviewer provenance. No rules engine or legal determination is implemented in this foundation.
+All list operations are tenant-filtered and paginated. Unique party reference, SKU and shipment reference values are organization-scoped.
+
+## Non-goals
+No tariff engine, HS classification engine, denied-party list matching, sanctions screening, export-control rules engine, customs submission, carrier integration or legal determination exists. User-supplied classification fields are references only and do not assert correctness.
