@@ -44,6 +44,7 @@ intelligenceRouter.patch("/shipments/:id/status",allow("owner","admin","trade_ma
  if(!shipment)return res.status(404).json({error:{code:"SHIPMENT_NOT_FOUND",message:"Shipment not found"}});
  const transitions:Record<string,string[]>={draft:["planned","cancelled"],planned:["in_transit","cancelled"],in_transit:["arrived"],arrived:["closed"],closed:[],cancelled:[]};
  if(!transitions[shipment.status]?.includes(body.status))return res.status(409).json({error:{code:"INVALID_SHIPMENT_TRANSITION",message:"Shipment status transition is not allowed"}});
+ const previousStatus=shipment.status;
  if(body.status==="closed"){
   const [milestones,documents,reviews]=await Promise.all([
    ShipmentMilestone.countDocuments({shipmentId:shipment._id,...tenant(req),status:{$ne:"completed"}}),
