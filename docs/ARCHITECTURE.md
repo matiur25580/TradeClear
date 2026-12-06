@@ -23,3 +23,8 @@ No tariff engine, HS classification engine, denied-party list matching, sanction
 - Shipment, milestone and document review lifecycles use explicit forward-only transitions and audit events.
 - Operational closeout requires all recorded milestones completed, all recorded documents accepted and all review cases resolved as cleared or rejected.
 - The closeout gate is an internal process control, not customs release, legal clearance or a compliance determination.
+
+## Audit and evidence assurance — Milestone 4
+- The audit CSV export is tenant-filtered, role-gated and bounded to 5,000 events and a maximum 366-day window.
+- The shipment evidence register validates the shipment in the active tenant before collecting linked party, milestone, document, review and audit records.
+- The register is a point-in-time metadata projection; it does not fetch external storage objects or alter the source records.

@@ -28,3 +28,9 @@ Prototype tokens are returned to the browser and stored in localStorage; product
 - Reviewer-attributed document acceptance/rejection workflow.
 - Closeout blocked until recorded milestones, document reviews and review cases satisfy the internal workflow gates.
 - React operations intelligence workspace; no automated customs or legal decisions.
+
+## Milestone 4 — Audit & evidence assurance
+- Bounded tenant-scoped audit CSV export with date/action/resource filters and spreadsheet formula-injection mitigation.
+- Consolidated shipment evidence register combining party references, milestones, document metadata, review cases and related application audit events.
+- React audit/evidence workspace for operators and reviewers.
+- No document contents are exported or hosted; the register is not tamper-proof or a legal/compliance certificate.
