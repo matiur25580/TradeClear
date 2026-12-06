@@ -1,12 +1,16 @@
-# Security baseline and data handling
+# Security and data handling
 
-- Helmet security headers; Express identification header disabled.
-- CORS is restricted to the configured exact origin.
-- JSON request bodies are capped at 32 KB.
-- Environment variables are validated with Zod before API startup.
-- Pino redacts authorization, password, token and selected trade-document fields.
-- Stable error envelopes avoid returning internal exception details.
-- MongoDB startup uses a bounded server-selection timeout; SIGTERM/SIGINT close the server and database connection.
+## Implemented
+- Scrypt password hashing with random per-password salt.
+- HMAC-SHA256 access tokens with 15-minute expiry.
+- Refresh token values stored as SHA-256 hashes, single-use rotation and revocation.
+- Active membership checked server-side on every tenant request; caller-supplied organization context cannot grant access.
+- Role-gated write and review endpoints.
+- Organization-scoped MongoDB filters and unique indexes.
+- Zod request validation, bounded JSON body, Helmet, exact-origin CORS and stable errors.
+- Pino redaction for authorization, passwords, tokens and selected trade-document fields.
 
-## Current limitations
-This milestone has no authentication, authorization, tenant isolation, rate limiting, upload endpoint, encryption/key management, malware scanning, immutable audit, backup policy or external security assessment. Do not store real commercial invoices, customs declarations, controlled technical data, personal information or confidential shipment details. Use synthetic data only. TradeClear is not a customs broker, legal adviser or compliance certification product.
+## Known limitations
+Browser tokens are stored in localStorage for this prototype; production should use Secure HttpOnly SameSite cookies and CSRF defenses. No MFA, SSO, rate limiting, password reset, invitations, session/device management or independent security assessment is included. Organization registration uses compensating cleanup, not a MongoDB transaction. Audit events are append-oriented by application convention, not tamper-proof. Document records contain references only; no secure binary upload, encryption-at-rest integration, malware scanning, retention controls or access-controlled object store is implemented.
+
+Do not put real commercial invoices, customs declarations, controlled technical data, personal data or sensitive shipment information in this prototype. Use synthetic data only.
