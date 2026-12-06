@@ -21,3 +21,10 @@ Do not put real commercial invoices, customs declarations, controlled technical 
 - Document review is restricted to owner/admin/reviewer roles and records reviewer identity, timestamp and decision note.
 - Shipment closeout is blocked while recorded milestones are incomplete, recorded documents are not accepted or review cases remain unresolved.
 - Operational records and checks do not verify legal requirements, document authenticity, external object-store permissions or regulatory release.
+
+## Milestone 4 audit/evidence controls
+- Audit CSV export and shipment evidence-register generation require owner/admin/trade_manager/reviewer roles and active tenant context.
+- Export queries are organization-scoped and bounded; CSV cells are quoted and formula-leading values are prefixed.
+- Evidence-register queries verify the shipment and every linked child record against the authenticated organization.
+- Exports contain operational metadata and actor IDs only; they do not include file bytes, credentials or access tokens.
+- Audit records are not tamper-proof and the evidence register is not legal evidence certification.
