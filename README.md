@@ -19,3 +19,12 @@ Copy .env.example to .env, set a unique ACCESS_TOKEN_SECRET (32+ characters), ru
 
 ## Security and legal scope boundaries
 Prototype tokens are returned to the browser and stored in localStorage; production should use Secure HttpOnly SameSite cookies and CSRF protection. No MFA, SSO, rate limiting, password recovery or invitation workflow is included. Organization provisioning uses compensating cleanup, not a database transaction. Audit events are append-oriented by application convention, not tamper-proof. Document records contain metadata/storage references only; no binary upload, malware scanning, encryption key management or secure document store is implemented. Classification references are user-supplied records, not tariff determinations. Review cases are workflow records, not sanctions screening, export-control determinations, customs declarations, legal advice or regulatory sign-off. Use synthetic data only; never enter controlled technical data, real commercial invoices or sensitive shipment records.
+
+## Milestone 3 — Shipment visibility & operational assurance
+- Descriptive 90-day shipment, milestone, document and review analytics.
+- Shipment timeline and readiness snapshot based on recorded operational data.
+- Guarded shipment lifecycle: draft → planned → in transit → arrived → closed; cancellation only before transit.
+- Milestone progress transitions with required operational notes.
+- Reviewer-attributed document acceptance/rejection workflow.
+- Closeout blocked until recorded milestones, document reviews and review cases satisfy the internal workflow gates.
+- React operations intelligence workspace; no automated customs or legal decisions.
