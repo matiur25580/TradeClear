@@ -28,3 +28,8 @@ Do not put real commercial invoices, customs declarations, controlled technical 
 - Evidence-register queries verify the shipment and every linked child record against the authenticated organization.
 - Exports contain operational metadata and actor IDs only; they do not include file bytes, credentials or access tokens.
 - Audit records are not tamper-proof and the evidence register is not legal evidence certification.
+
+
+## API security assurance
+
+See [security test matrix](security-test-matrix.md) for route-level automated evidence and prioritized P0/P1/P2 assurance gaps.
