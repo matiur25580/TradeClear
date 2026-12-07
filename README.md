@@ -17,6 +17,9 @@ React 19 + TypeScript + Vite, Express 5 + TypeScript, MongoDB/Mongoose, validate
 ## Local development
 Copy .env.example to .env, set a unique ACCESS_TOKEN_SECRET (32+ characters), run npm install, start MongoDB, then npm run dev and npm run dev:web. API: http://localhost:4000; web: http://localhost:5173.
 
+## API and security assurance
+See [API reference](docs/API.md), [security test matrix](docs/security-test-matrix.md), [security controls](docs/SECURITY.md), [shipment operations](docs/SHIPMENT-OPERATIONS.md) and [audit/evidence register](docs/AUDIT-EVIDENCE-REGISTER.md).
+
 ## Security and legal scope boundaries
 Prototype tokens are returned to the browser and stored in localStorage; production should use Secure HttpOnly SameSite cookies and CSRF protection. No MFA, SSO, rate limiting, password recovery or invitation workflow is included. Organization provisioning uses compensating cleanup, not a database transaction. Audit events are append-oriented by application convention, not tamper-proof. Document records contain metadata/storage references only; no binary upload, malware scanning, encryption key management or secure document store is implemented. Classification references are user-supplied records, not tariff determinations. Review cases are workflow records, not sanctions screening, export-control determinations, customs declarations, legal advice or regulatory sign-off. Use synthetic data only; never enter controlled technical data, real commercial invoices or sensitive shipment records.
 
