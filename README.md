@@ -34,3 +34,58 @@ Prototype tokens are returned to the browser and stored in localStorage; product
 - Consolidated shipment evidence register combining party references, milestones, document metadata, review cases and related application audit events.
 - React audit/evidence workspace for operators and reviewers.
 - No document contents are exported or hosted; the register is not tamper-proof or a legal/compliance certificate.
+
+
+---
+
+## Enterprise project guide
+
+### Product positioning
+Trade compliance teams coordinate counterparty records, screening reviews, export classifications, licensing, due diligence, exceptions and audit traceability.
+
+### Capability map
+- Trade compliance command center
+- Counterparty and entity registry
+- Trade document intake
+- Screening case workspace
+- Sanctions and watchlist review
+- Export control classification
+- License and authorization tracker
+- Exception and escalation queue
+- Due diligence evidence index
+- Transaction review workflow
+- Regulatory reporting workspace
+- Compliance audit trail
+
+### Architecture and engineering approach
+Build on the repository's existing React, TypeScript, Express and MongoDB/Mongoose foundation. Keep domain rules and authorization in the API, validate untrusted input at boundaries, and preserve tenant scope and auditable workflow decisions where implemented.
+
+### Security and operational guidance
+- Keep production secrets outside source control; use managed secret injection and HTTPS.
+- Apply least privilege, bounded pagination, validated lifecycle transitions and server-side authorization.
+- Treat the frontend as a user-experience layer, not a security boundary.
+- The feature and integration boundaries documented in the milestone notes remain authoritative.
+
+### Quality gates
+Run the repository's documented typecheck, test, lint/format and build commands before release. Verify CI against the exact commit being reviewed.
+
+### Industry-aligned roadmap candidates
+Potential future investments include SSO/MFA, lifecycle-based provisioning, event-driven integrations with retry/idempotency contracts, richer observability and service objectives, accessibility verification, retention controls, recovery exercises and threat-model review. These are candidates, not claims of delivered functionality.
+
+## Illustrative dashboard gallery
+The 12 dashboard concepts below are arranged in a **single vertical column**. All records, counts and chart values are fictional sample data. These are illustrative mockups, not captured product screenshots, live metrics or proof that every pictured workflow is implemented.
+
+![TradeClear — 12 illustrative dashboard concepts](docs/assets/dashboard-gallery.svg)
+
+1. **Trade compliance command center** — A concept view showing the workflow context, operational signals and review priorities for trade compliance command center.
+2. **Counterparty and entity registry** — A concept view showing the workflow context, operational signals and review priorities for counterparty and entity registry.
+3. **Trade document intake** — A concept view showing the workflow context, operational signals and review priorities for trade document intake.
+4. **Screening case workspace** — A concept view showing the workflow context, operational signals and review priorities for screening case workspace.
+5. **Sanctions and watchlist review** — A concept view showing the workflow context, operational signals and review priorities for sanctions and watchlist review.
+6. **Export control classification** — A concept view showing the workflow context, operational signals and review priorities for export control classification.
+7. **License and authorization tracker** — A concept view showing the workflow context, operational signals and review priorities for license and authorization tracker.
+8. **Exception and escalation queue** — A concept view showing the workflow context, operational signals and review priorities for exception and escalation queue.
+9. **Due diligence evidence index** — A concept view showing the workflow context, operational signals and review priorities for due diligence evidence index.
+10. **Transaction review workflow** — A concept view showing the workflow context, operational signals and review priorities for transaction review workflow.
+11. **Regulatory reporting workspace** — A concept view showing the workflow context, operational signals and review priorities for regulatory reporting workspace.
+12. **Compliance audit trail** — A concept view showing the workflow context, operational signals and review priorities for compliance audit trail.
