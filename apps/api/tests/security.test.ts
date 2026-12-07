@@ -1,7 +1,7 @@
 import {describe,expect,it} from "vitest";
 import request from "supertest";
 import {app} from "../src/app.js";
-import {signAccessToken} from "../src/lib/tokens.js";
+import {signAccessToken,verifyAccessToken} from "../src/lib/tokens.js";
 
 describe("TradeClear protected route authentication matrix",()=>{
   it.each([
@@ -41,4 +41,17 @@ describe("TradeClear protected route authentication matrix",()=>{
     expect(r.status).toBe(401);
     expect(r.body.error.code).toBe("UNAUTHENTICATED");
   });
+});
+
+describe("TradeClear access token verification",()=>{
+ it("accepts a valid token and rejects extra or non-canonical segments",()=>{
+  const token=signAccessToken("507f1f77bcf86cd799439011");
+  expect(verifyAccessToken(token)).toBe("507f1f77bcf86cd799439011");
+  expect(verifyAccessToken(token+".extra")).toBeNull();
+  expect(verifyAccessToken(token+"=")).toBeNull();
+ });
+ it("rejects malformed and empty tokens",()=>{
+  expect(verifyAccessToken("")).toBeNull();
+  expect(verifyAccessToken("a.b.c")).toBeNull();
+ });
 });
