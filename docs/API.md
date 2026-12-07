@@ -43,7 +43,7 @@ Classification metadata is user-supplied reference information, not an authorita
 | POST | `/shipments` | owner, admin, trade_manager, operator | Creates shipment with reference, import/export direction, origin/destination country codes and active same-tenant exporter/importer IDs |
 | POST | `/shipments/:id/milestones` | owner, admin, trade_manager, operator | Adds milestone with name, optional plannedAt and notes |
 | POST | `/shipments/:id/documents` | owner, admin, trade_manager, operator | Adds document metadata: kind, fileName, opaque storageReference, optional SHA-256 checksum |
-| PATCH | `/shipments/:id/status` | owner, admin, trade_manager, operator | Guarded shipment lifecycle transition; requires status and operational note |
+| PATCH | `/shipments/:id/status` | owner, admin, trade_manager, operator | Guarded shipment lifecycle transition; requires status and operational note; the audit event records the actual prior status, requested next status and note |
 | PATCH | `/shipments/:id/milestones/:milestoneId` | owner, admin, trade_manager, operator | Guarded milestone transition; requires status and notes |
 
 Shipment lifecycle: draft → planned → in_transit → arrived → closed; cancellation is allowed only from draft/planned. Closeout requires all recorded milestones completed, all recorded documents accepted and all review cases resolved as cleared/rejected. Milestones move pending → in_progress → completed, with delayed transitions permitted from pending/in_progress and delayed → in_progress. Completed is terminal. Transition rules are internal operational gates, not customs release criteria.

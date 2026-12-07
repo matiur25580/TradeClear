@@ -7,6 +7,7 @@ export const intelligenceRouter=Router();
 intelligenceRouter.use(authenticate);
 const tenant=(req:any)=>({organizationId:req.organizationId});
 async function audit(req:any,action:string,type:string,id:string,metadata={}){await AuditEvent.create({organizationId:req.organizationId,actorId:req.userId,action,resourceType:type,resourceId:id,metadata});}
+export function shipmentStatusAuditMetadata(from:string,to:string,note:string){return {from,to,note};}
 
 intelligenceRouter.get("/analytics/overview",async(req,res,next)=>{try{
  const now=new Date();
@@ -55,7 +56,7 @@ intelligenceRouter.patch("/shipments/:id/status",allow("owner","admin","trade_ma
  }
  shipment.status=body.status;
  await shipment.save();
- await audit(req,"shipment.status_changed","shipment",String(shipment._id),{from:transitions[shipment.status]?.[0]??"previous",to:body.status,note:body.note});
+ await audit(req,"shipment.status_changed","shipment",String(shipment._id),shipmentStatusAuditMetadata(previousStatus,body.status,body.note));
  res.json({shipment});
  }catch(e){next(e);}});
 

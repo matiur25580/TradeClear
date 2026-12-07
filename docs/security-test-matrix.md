@@ -9,7 +9,7 @@ This matrix records the HTTP-level automated evidence added in this change and i
 | HTTP foundation | Liveness, stable 404, platform metadata, security headers, registration validation | No active MongoDB readiness or full CORS/body-size matrix |
 | Authentication | Anonymous requests rejected for all 20 protected route/method combinations; malformed bearer token rejected | No DB-backed token expiry, revoked user or membership lifecycle tests |
 | Tenant context | Validly signed token without organization header returns ORGANIZATION_REQUIRED; forged organization header without token cannot authenticate | No two-tenant database isolation test in this change |
-| Assurance surface | Audit CSV and evidence-register routes included in protected-route matrix | No database-backed export filter, CSV formula-injection or evidence linkage test in this change |
+| Shipment transition audit | Unit coverage verifies audit metadata preserves the actual previous status for forward, closeout and cancellation transitions | Database-backed persistence and concurrent transition behavior remain outside this unit test |\n| Assurance surface | Audit CSV and evidence-register routes included in protected-route matrix | No database-backed export filter, CSV formula-injection or evidence linkage test in this change |
 
 ## P0 — required before production
 
