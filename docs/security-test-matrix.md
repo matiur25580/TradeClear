@@ -9,7 +9,7 @@ This matrix records the HTTP-level automated evidence added in this change and i
 | HTTP foundation | Liveness, stable 404, platform metadata, security headers, registration validation | No active MongoDB readiness or full CORS/body-size matrix |
 | Authentication | Anonymous requests rejected for all 20 protected route/method combinations; malformed bearer token rejected | No DB-backed token expiry, revoked user or membership lifecycle tests |
 | Tenant context | Validly signed token without organization header returns ORGANIZATION_REQUIRED; forged organization header without token cannot authenticate | No two-tenant database isolation test in this change |
-| Shipment transition audit | Unit coverage verifies audit metadata preserves the actual previous status for forward, closeout and cancellation transitions | Database-backed persistence and concurrent transition behavior remain outside this unit test |\n| Assurance surface | Audit CSV and evidence-register routes included in protected-route matrix | No database-backed export filter, CSV formula-injection or evidence linkage test in this change |
+| Shipment transition audit | Unit coverage verifies audit metadata preserves the actual previous status for forward, closeout and cancellation transitions | Database-backed persistence and concurrent transition behavior remain outside this unit test |\n| Assurance surface | Audit CSV and evidence-register routes included in protected-route matrix; unit tests cover formula-leading values, whitespace/control prefixes and CSV quote escaping | Database-backed export filter and evidence linkage tests remain outstanding |
 
 ## P0 — required before production
 
@@ -30,7 +30,7 @@ This matrix records the HTTP-level automated evidence added in this change and i
 - Document kind, opaque storage reference, checksum format, review transitions and reviewer attribution.
 - Review category/status/decision note validation, role restrictions and decision lifecycle.
 - Analytics date-window validation, maximum 90-day range and organization scoping.
-- Audit export date/action/resource filters, 5,000-row cap, CSV formula-leading payloads and metadata redaction.
+- Audit export date/action/resource filters, 5,000-row cap, and metadata redaction; formula-injection escaping now has direct unit coverage for formula prefixes, leading whitespace/control characters and quote escaping.
 - Evidence register parent/child tenant linkage, audit-event association, bounded result size and no document-content exposure.
 - Audit actor/tenant attribution, log redaction, malformed IDs/JSON and 32 KiB request body limit.
 

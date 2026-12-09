@@ -1,6 +1,6 @@
 import{Router}from"express";import{z}from"zod";import{AuditEvent,DocumentRecord,ReviewCase,Shipment,ShipmentMilestone,TradeParty}from"../models/index.js";import{authenticate,allow}from"../middleware/auth.js";
 export const assuranceRouter=Router();assuranceRouter.use(authenticate);const tenant=(req:any)=>({organizationId:req.organizationId});
-function csvCell(value:unknown){let s=value===null||value===undefined?"":typeof value==="string"?value:typeof value==="object"?JSON.stringify(value):String(value);if(/^[=+@\-\t\r]/.test(s))s="'"+s;s=s.replace(/"/g,'""');return '"'+s+'"';}
+export function csvCell(value:unknown){let s=value===null||value===undefined?"":typeof value==="string"?value:typeof value==="object"?JSON.stringify(value):String(value);if(/^[\u0000-\u0020]*[=+@-]/.test(s)||/^[\u0000-\u001f]/.test(s))s="'"+s;s=s.replace(/"/g,'""');return '"'+s+'"';}
 assuranceRouter.get("/audit/export.csv",allow("owner","admin","trade_manager","reviewer"),async(req,res,next)=>{try{
  const now=new Date(),from=req.query.from?new Date(String(req.query.from)):new Date(now.getTime()-90*24*60*60*1000),to=req.query.to?new Date(String(req.query.to)):now,limit=Math.min(5000,Math.max(1,Number(req.query.limit)||5000));
  if(!Number.isFinite(from.getTime())||!Number.isFinite(to.getTime())||from>=to||to.getTime()-from.getTime()>366*24*60*60*1000)return res.status(422).json({error:{code:"INVALID_DATE_RANGE",message:"Use a valid date range no longer than 366 days"}});
