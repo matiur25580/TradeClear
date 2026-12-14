@@ -8,7 +8,7 @@ export const intelligenceRouter=Router();
 intelligenceRouter.use(authenticate);
 const tenant=(req:any)=>({organizationId:req.organizationId});
 async function recordAudit(session:mongoose.ClientSession,req:any,action:string,type:string,id:string,metadata={}){await AuditEvent.create([{organizationId:req.organizationId,actorId:req.userId,action,resourceType:type,resourceId:id,metadata}],{session});}
-async function advanceShipmentRevision(session:mongoose.ClientSession,shipment:any){const result=await Shipment.updateOne({_id:shipment._id,organizationId:shipment.organizationId,status:{$nin:["closed","cancelled"]},workflowRevision:shipment.workflowRevision??0},{$inc:{workflowRevision:1}},{session});return result.modifiedCount===1;}
+async function advanceShipmentRevision(session:mongoose.ClientSession,shipment:any){const revision=shipment.workflowRevision??0;const revisionFilter=revision===0?{$or:[{workflowRevision:0},{workflowRevision:{$exists:false}}]}:{workflowRevision:revision};const result=await Shipment.updateOne({_id:shipment._id,organizationId:shipment.organizationId,status:{$nin:["closed","cancelled"]},...revisionFilter},{$inc:{workflowRevision:1}},{session});return result.modifiedCount===1;}
 
 export function shipmentStatusAuditMetadata(from:string,to:string,note:string){return {from,to,note};}
 
@@ -59,7 +59,7 @@ intelligenceRouter.patch("/shipments/:id/status",allow("owner","admin","trade_ma
    if(milestones||documents||reviews){failure="closeout";return;}
   }
   const previousStatus=shipment.status;
-  const updated=await Shipment.findOneAndUpdate({_id:shipment._id,...tenant(req),status:previousStatus,workflowRevision:shipment.workflowRevision??0},{$set:{status:body.status},$inc:{workflowRevision:1}},{new:true,runValidators:true,session:session!});
+  const updated=await Shipment.findOneAndUpdate({_id:shipment._id,...tenant(req),status:previousStatus,...(shipment.workflowRevision??0)===0?{$or:[{workflowRevision:0},{workflowRevision:{$exists:false}}]}:{workflowRevision:shipment.workflowRevision}},{$set:{status:body.status},$inc:{workflowRevision:1}},{new:true,runValidators:true,session:session!});
   if(!updated){failure="conflict";return;}
   await recordAudit(session!,req,"shipment.status_changed","shipment",String(shipment._id),shipmentStatusAuditMetadata(previousStatus,body.status,body.note));
   result=updated;
