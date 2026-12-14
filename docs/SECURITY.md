@@ -33,3 +33,11 @@ Do not put real commercial invoices, customs declarations, controlled technical 
 ## API security assurance
 
 See [security test matrix](security-test-matrix.md) for route-level automated evidence and prioritized P0/P1/P2 assurance gaps.
+
+
+## Transactional shipment workflow integrity
+- Shipment lifecycle transitions use an optimistic workflow revision and conditional state update inside a MongoDB transaction. The corresponding audit event commits in the same transaction.
+- Milestone, document-review and review-case transitions increment the parent shipment revision, enforce the current child state, and persist the audit event transactionally.
+- New milestones, document references and review cases use the same parent revision guard and cannot be added to closed or cancelled shipments.
+- Closeout checks recorded child workflows and conditionally closes the shipment using the same revision guard. Competing child writes and closeout therefore serialize instead of allowing a late incomplete record after close.
+- These workflows require MongoDB replica-set or sharded-cluster transaction support.

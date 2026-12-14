@@ -4,6 +4,8 @@ This matrix records the HTTP-level automated evidence added in this change and i
 
 ## Automated coverage in this change
 
+| Shipment workflow concurrency | MongoDB replica-set integration tests cover competing shipment transitions, closeout racing with child-record creation, transactional milestone audit and rejection of child records after closeout | Requires replica-set transactions; not a test of external customs or regulatory release |
+
 | Area | Evidence | Remaining boundary |
 |---|---|---|
 | HTTP foundation | Liveness, stable 404, platform metadata, security headers, registration validation | No active MongoDB readiness or full CORS/body-size matrix |
@@ -19,7 +21,7 @@ This matrix records the HTTP-level automated evidence added in this change and i
 - Token expiry/tampering, secret rotation, disabled-user and membership removal/downgrade tests.
 - Refresh rotation/reuse, replay, expiry, logout revocation and concurrent refresh race tests.
 - Registration multi-document provisioning rollback/atomicity and audit-write failure behavior.
-- Shipment/milestone/document/review transition concurrency and closeout gate invariants.
+- Expanded integration coverage now verifies shipment transition races, closeout-versus-child-create serialization, milestone audit persistence and closed-shipment child-write rejection. Further tenant isolation and exhaustive child-transition matrix coverage remain required.
 - Security/privacy threat model for controlled technical data, commercial invoices and sensitive trade records before real data is accepted.
 
 ## P1 — workflow and data integrity
