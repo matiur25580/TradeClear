@@ -24,3 +24,7 @@ All routes require active tenant membership. Every resource is looked up with th
 
 ## Limitations
 Closeout checks only the milestones, documents and review cases recorded in TradeClear. The application does not define legally required document sets, verify document authenticity, inspect external storage permissions, validate classification or certify shipment readiness. Use synthetic information only.
+
+
+## Concurrent workflow integrity
+Shipment lifecycle changes, milestone transitions, document review, review decisions and creation of closeout-relevant child records are serialized through a parent shipment workflow revision. State changes and their audit events are committed in one MongoDB transaction. Closeout rechecks milestones, document reviews and review cases in the transaction; child writes are rejected once a shipment is closed or cancelled. Configure MongoDB as a replica set or sharded cluster before using these workflows.
