@@ -30,13 +30,13 @@ integration("TradeClear transactional shipment workflows",()=>{
  }
 
  it("allows only one competing shipment transition and records one matching audit event",async()=>{
-  const shipment=await createShipment("draft");
-  const planned=()=>request(app).patch(`/api/v1/shipments/${shipment.id}/status`).set(headers()).send({status:"planned",note:"Carrier booking confirmed"});
+  const shipment=await createShipment("planned");
+  const departed=()=>request(app).patch(`/api/v1/shipments/${shipment.id}/status`).set(headers()).send({status:"in_transit",note:"Carrier departure confirmed"});
   const cancelled=()=>request(app).patch(`/api/v1/shipments/${shipment.id}/status`).set(headers()).send({status:"cancelled",note:"Shipment cancelled by operator"});
-  const responses=await Promise.all([planned(),cancelled()]);
+  const responses=await Promise.all([departed(),cancelled()]);
   expect(responses.map(r=>r.status).sort()).toEqual([200,409]);
   const stored=await Shipment.findById(shipment._id);
-  expect(["planned","cancelled"]).toContain(stored?.status);
+  expect(["in_transit","cancelled"]).toContain(stored?.status);
   expect(stored?.workflowRevision).toBe(1);
   expect(await AuditEvent.countDocuments({organizationId,resourceType:"shipment",resourceId:String(shipment._id),action:"shipment.status_changed"})).toBe(1);
  });
