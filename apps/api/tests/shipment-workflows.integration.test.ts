@@ -3,7 +3,7 @@ import request from"supertest";
 import mongoose from"mongoose";
 import{app}from"../src/app.js";
 import{signAccessToken}from"../src/lib/tokens.js";
-import{AuditEvent,DocumentRecord,Membership,Organization,ReviewCase,Shipment,ShipmentMilestone,TradeParty,User}from"../src/models/index.js";
+import{AuditEvent,Membership,Organization,ReviewCase,Shipment,ShipmentMilestone,TradeParty,User}from"../src/models/index.js";
 
 const configuredUri=process.env.MONGODB_URI;
 const mongoUri=configuredUri?.replace(/\/[^/?]+(?=\?)/,"/tradeclear_workflow_test").replace(/\/[^/?]+$/,"/tradeclear_workflow_test");
