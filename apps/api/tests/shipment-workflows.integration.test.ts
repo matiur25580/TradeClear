@@ -23,7 +23,7 @@ integration("TradeClear transactional shipment workflows",()=>{
  });
  afterAll(async()=>{await mongoose.disconnect();});
 
- async function createShipment(status:"draft"|"arrived"="draft"){
+ async function createShipment(status:"draft"|"planned"|"arrived"="draft"){
   const exporter=await TradeParty.create({organizationId,name:"Exporter Ltd",role:"exporter",countryCode:"IN",referenceCode:`EXP-${Math.random().toString(16).slice(2)}`});
   const importer=await TradeParty.create({organizationId,name:"Importer Ltd",role:"importer",countryCode:"GB",referenceCode:`IMP-${Math.random().toString(16).slice(2)}`});
   return Shipment.create({organizationId,reference:`SHIP-${Math.random().toString(16).slice(2)}`,direction:"export",originCountry:"IN",destinationCountry:"GB",exporterId:exporter._id,importerId:importer._id,createdBy:userId,status});
